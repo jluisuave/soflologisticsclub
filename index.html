@@ -58,7 +58,7 @@ h1{font-size:clamp(44px,6vw,84px);line-height:.92}
 @media(max-width:820px){#need .w{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="need"><div class="w"><div><h2>What do you need?</h2><p>Pick one. We'll check the club for your match.</p></div>
-<form id="nf"><div class="chips" id="top-need" role="group" aria-label="What do you need?"></div>
+<form id="nf"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><div class="chips" id="top-need" role="group" aria-label="What do you need?"></div>
 <div id="more" hidden><label class="f"><span id="ql">Tell us more</span><textarea id="q1" name="details" rows="2" required></textarea></label>
 <label>Name<input id="q2" name="name" required autocomplete="name"></label><label>Company<input id="q3" name="company" autocomplete="organization"></label>
 <label>Email<input id="q4" name="email" type="email" required autocomplete="email"></label><label>Phone<input id="q5" name="phone" type="tel" autocomplete="tel"></label>
@@ -109,7 +109,7 @@ footer{background:#000;padding:44px 0}footer .w{display:flex;flex-wrap:wrap;gap:
 @media(max-width:760px){#contact .w,.fg{grid-template-columns:1fr}}
 </style>
 <section id="contact"><div class="w"><div><h2>Contact us</h2><p>Questions about the club, joining or sponsoring? Send it here, or email <a href="mailto:network@soflologisticsclub.com">network@soflologisticsclub.com</a>.</p><p>Follow us on <a href="https://www.linkedin.com/company/southfloridalogisticsclub">LinkedIn</a>, <a href="https://www.instagram.com/southfloridalogisticsclub/">Instagram</a> and <a href="https://www.facebook.com/607339052468904">Facebook</a>.</p></div>
-<form id="fm"><div class="fg"><label>Name<input id="f1" name="name" required autocomplete="name"></label><label>Company<input id="f2" name="company" required autocomplete="organization"></label>
+<form id="fm"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><div class="fg"><label>Name<input id="f1" name="name" required autocomplete="name"></label><label>Company<input id="f2" name="company" required autocomplete="organization"></label>
 <label>Email<input id="f3" name="email" type="email" required autocomplete="email"></label><label>Phone<input id="f4" name="phone" type="tel" autocomplete="tel"></label>
 <label class="f">I want to<select id="f5" name="interest"><option value="Question">Ask a question</option><option value="Member">Join as a member</option><option value="Sponsor">Become a sponsor partner</option></select></label>
 <label class="f">Message<textarea id="f6" name="message" rows="3"></textarea></label></div><button class="btn k">Send it</button><p id="msg" role="status"></p></form></div></section>
@@ -124,11 +124,15 @@ let pick='';
 Object.keys(T).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{pick=t;[...$('top-need').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('more').hidden=false;$('ql').textContent=T[t];$('nmsg').textContent='';$('q1').focus()};$('top-need').append(b)});
 const L=$('links'),menu=o=>{L.classList.toggle('open',o);$('mb').setAttribute('aria-expanded',o);$('mb').textContent=o?'Close':'Menu'};
 $('mb').onclick=()=>menu(!L.classList.contains('open'));L.onclick=e=>{if(e.target.closest('a'))menu(false)};addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-const send=(form,m,extra)=>form.addEventListener('submit',async e=>{e.preventDefault();
- const d=new FormData(e.target),x=extra(),body=[...Object.entries(x),...d].filter(([k,v])=>v).map(([k,v])=>k.replaceAll('_',' ')+': '+v).join('\n');
- location.href='mailto:network@soflologisticsclub.com?subject='+encodeURIComponent(x.need?'I need: '+x.need:'Website: '+d.get('interest'))+'&body='+encodeURIComponent(body);
- m.textContent='Your email app should open with this filled in. Hit send there. If it didn\'t open, email network@soflologisticsclub.com.'});
-send($('nf'),$('nmsg'),()=>({need:pick}));send($('fm'),$('msg'),()=>({}));
+const FORM_URL='https://script.google.com/macros/s/AKfycbxtB6lFUaBzx5NI6eLsKhaxuyeivZWX_FaU0wCvKfMOOD4oRkg34EtIupwMVdTxV2oM/exec';
+const send=(form,m,extra,ok)=>form.addEventListener('submit',async e=>{e.preventDefault();
+ const b=form.querySelector('button.k');if(b.disabled)return;const x=extra(),q=new URLSearchParams([...Object.entries(x),...new FormData(form)]);
+ b.disabled=true;m.textContent='Sending...';
+ try{const r=await(await fetch(FORM_URL,{method:'POST',body:q})).json();
+  if(r.result==='ok'){form.reset();m.textContent=ok}else m.textContent='Please check your name and email, then send it again.'}
+ catch(_){m.innerHTML='That didn\'t go through. Try again, or email <a href="mailto:network@soflologisticsclub.com">network@soflologisticsclub.com</a>.'}
+ b.disabled=false});
+send($('nf'),$('nmsg'),()=>({need:pick}),'Got it. We\'ll check the club for your match and email you.');send($('fm'),$('msg'),()=>({}),'Got it. We\'ll get back to you by email.');
 if(new Date()>EVENT_ENDS){$('date').innerHTML='<small>Tuesday, February</small>16';$('info').innerHTML='<h2>Logistics Networking Social</h2><p><b>February 16, 2027, 6 to 8 PM</b><br>D\'Cata for VIP Wine Club<br>5705 NW 84th Ave, Doral, FL 33166</p><p>Free. We post every social on LinkedIn first.</p><div class="row"><a class="btn" href="https://www.linkedin.com/company/southfloridalogisticsclub">Follow us on LinkedIn</a></div>';$('when').innerHTML='<b>Next social</b> Tuesday, February 16, 2027, 6 to 8 PM, Doral';}
 }</script>
 </body></html>
