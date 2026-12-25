@@ -37,7 +37,7 @@ input,select,textarea{font:16px Barlow,Arial,sans-serif;width:100%;min-height:48
 .when{display:block;border-inline-start:4px solid var(--pink);padding-inline-start:14px;margin-bottom:26px;text-decoration:none;max-width:40ch}.when b{display:block;color:var(--pink)}
 #more{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}#more[hidden]{display:none}#more label{font-weight:600}#more .f{grid-column:1/-1}#more .ck{display:flex;gap:12px;align-items:flex-start;font-weight:400}#more .ck input{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--pink)}#nmsg{margin:14px 0 0!important;font-weight:600}
 .hero .w{grid-area:1/1;align-self:center;width:auto;margin:0;padding:48px 40px 48px max(20px,calc((100vw - 1200px)/2))}
-.hero .im img{width:100%;height:100%;object-fit:cover;object-position:35% 30%;position:absolute;inset:0}.hero .im{grid-area:1/2;position:relative}
+.hero .im img{width:100%;height:100%;object-fit:cover;object-position:35% 30%;position:absolute;inset:0}.hero .im{grid-area:1/2;position:relative}.hero .im::after{content:"";position:absolute;inset:0;background:url(logo-mark.png) right 24px bottom 24px/clamp(100px,13vw,190px) auto no-repeat,linear-gradient(#0000 65%,#000b)}
 h1{font-size:clamp(44px,6vw,84px);line-height:.92}
 .hero p{font-size:clamp(18px,1.6vw,21px);margin:16px 0 16px;max-width:40ch}.row{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero .im{grid-area:1/1;height:22svh;min-height:160px}.hero .w{grid-area:2/1;padding:26px 20px 44px}}
@@ -85,10 +85,10 @@ h1{font-size:clamp(44px,6vw,84px);line-height:.92}
 @media(max-width:820px){.six ol{grid-template-columns:1fr}.six li,.six li:last-child{border:0;border-inline-start:4px solid var(--pink);padding:0 0 26px 26px;margin-inline-start:10px}.six li::before{left:-12px;top:0}.six li:last-child{border-color:#0000;padding-bottom:0}.six li:last-child::before{left:-18px;top:-5px}}
 </style>
 <section id="wall"><div class="w" style="padding-bottom:36px"><h2>Somebody in this room needs you</h2></div><div class="ph" tabindex="0" aria-label="Photos from past socials">
-<img src="handshake.jpg" alt="Two men shaking hands over a table" loading="lazy"><img src="women.jpg" alt="Four women smiling at a social" loading="lazy"><img src="table.jpg" alt="Three men around a barrel table" loading="lazy">
-<img src="four-guys.jpg" alt="Four men posing together" loading="lazy"><img src="hello.jpg" alt="A man greeting another with a hand on his shoulder" loading="lazy"><img src="three.jpg" alt="Three men smiling at the camera" loading="lazy"></div>
+<img src="handshake.jpg?v=2" alt="Two men shaking hands over a table" loading="lazy"><img src="women.jpg?v=2" alt="Four women smiling at a social" loading="lazy"><img src="table.jpg?v=2" alt="Three men around a barrel table" loading="lazy">
+<img src="four-guys.jpg?v=2" alt="Four men posing together" loading="lazy"><img src="hello.jpg?v=2" alt="A man greeting another with a hand on his shoulder" loading="lazy"><img src="three.jpg?v=2" alt="Three men smiling at the camera" loading="lazy"></div>
 <div class="w six"><h2>Nothing is a coincidence</h2><p>Six degrees of separation is the idea that you're about six introductions away from anybody. In South Florida logistics it's usually fewer. It could go like this:</p>
-<ol><li>You</li><li>The carrier you meet at the bar</li><li>Her dispatcher</li><li>His old boss</li><li>The warehouse he runs now</li><li>The shipper in dock 4</li><li>Your next customer</li></ol></div></section>
+<ol><li>You</li><li>The carrier you meet at the networking event</li><li>Her dispatcher</li><li>His old boss</li><li>The warehouse he runs now</li><li>The shipper in dock 4</li><li>Your next customer</li></ol></div></section>
 
 <style>
 #join{background:#fff;color:var(--ink)}#join .w{display:grid;grid-template-columns:1.2fr 1fr;gap:28px clamp(32px,6vw,88px);align-items:center}#join p{font-size:20px;margin-bottom:22px}#join .btn.o{color:var(--ink);border-color:var(--ink)}
