@@ -27,8 +27,8 @@ h2{font-size:clamp(38px,6vw,64px)}p{margin:0;max-width:62ch}a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:#000}nav .w{display:flex;align-items:center;gap:24px;height:68px}nav img{height:46px;display:block}
 #links{display:flex;gap:24px;margin-inline-start:auto}#links a{text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}#links a:hover{color:var(--pink)}
 nav .btn{min-height:44px;padding:6px 18px;font-size:20px}#mb{display:none}
-@media(max-width:1020px){nav .w{gap:10px}nav .w>a:first-child{margin-inline-end:auto}#mb{display:inline-flex;margin:0!important}
-#links{display:none;position:absolute;inset:68px 0 auto;background:#000;flex-direction:column;gap:0;padding:4px 20px 24px;border-bottom:4px solid var(--pink)}#links.open{display:flex}#links a{font:800 32px/1 "Barlow Condensed",Arial,sans-serif;text-transform:uppercase;min-height:60px;border-bottom:1px solid #3a3437}}
+nav .btn{white-space:nowrap}#links a.sis{border:2px solid #FF6833;color:#FF6833;padding:0 14px;white-space:nowrap}#links a.sis:hover{background:#FF6833;color:#0b0b0b}@media(max-width:1260px){nav .btn{padding:6px 13px}nav .w{gap:10px}nav .w>a:first-child{margin-inline-end:auto}#mb{display:inline-flex;margin:0!important}
+#links{display:none;position:absolute;inset:68px 0 auto;background:#000;flex-direction:column;gap:0;padding:4px 20px 24px;border-bottom:4px solid var(--pink)}#links.open{display:flex}#links a{font:800 32px/1 "Barlow Condensed",Arial,sans-serif;text-transform:uppercase;min-height:60px;border-bottom:1px solid #3a3437}#links a.sis{margin-top:18px;padding:0 16px;border:2px solid #FF6833}}
 footer{background:#000;padding:44px 0}footer .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}footer img{height:64px}footer a{display:inline-flex;align-items:center;min-height:44px}
 
 main{padding:clamp(48px,7vw,88px) 0}main p{font-size:20px;margin-top:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}.two>div{padding:clamp(24px,4vw,44px);background:#fff;color:var(--ink)}.two>div:last-child{background:var(--pink)}
@@ -36,7 +36,7 @@ main{padding:clamp(48px,7vw,88px) 0}main p{font-size:20px;margin-top:14px}.two{d
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <nav aria-label="Main"><div class="w"><a href="index.html#top"><img src="logo.png" alt="South Florida Logistics Club" width="116" height="46"></a>
-<div id="links"><a href="index.html#top">The club</a><a href="index.html#need">What do you need?</a><a href="index.html#next">Next social</a><a href="index.html#wall">Photos</a><a href="join.html">Join</a><a href="index.html#sponsors">Sponsor partners</a><a href="index.html#contact">Contact us</a></div>
+<div id="links"><a href="index.html#top">The club</a><a href="index.html#need">What do you need?</a><a href="index.html#next">Next social</a><a href="index.html#wall">Photos</a><a href="join.html">Join</a><a href="index.html#sponsors">Sponsor partners</a><a href="index.html#contact">Contact us</a><a class="sis" href="https://www.centralfloridalogisticsclub.com/">Central Florida club</a></div>
 <a class="btn" href="index.html#next">RSVP</a><button class="btn o" id="mb" aria-expanded="false" aria-controls="links">Menu</button></div></nav>
 <main class="w"><h1>Get more out of the club</h1><p>You can come to the socials for free without joining. This is for people who want more, all year.</p>
 <div class="two"><div><h2>Member</h2><ul style="margin-top:22px"><li>Members-only LinkedIn group</li><li>A welcome post on our LinkedIn page</li><li>A video post on our LinkedIn page</li><li>Your company listed on this site (coming soon)</li></ul><a class="btn k" href="index.html#contact-member">Ask about membership</a></div>

@@ -28,8 +28,8 @@ h2{font-size:clamp(38px,6vw,64px)}p{margin:0;max-width:62ch}a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:#000}nav .w{display:flex;align-items:center;gap:24px;height:68px}nav img{height:46px;display:block}
 #links{display:flex;gap:24px;margin-inline-start:auto}#links a{text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}#links a:hover{color:var(--pink)}
 nav .btn{min-height:44px;padding:6px 18px;font-size:20px}#mb{display:none}
-@media(max-width:1020px){nav .w{gap:10px}nav .w>a:first-child{margin-inline-end:auto}#mb{display:inline-flex;margin:0!important}
-#links{display:none;position:absolute;inset:68px 0 auto;background:#000;flex-direction:column;gap:0;padding:4px 20px 24px;border-bottom:4px solid var(--pink)}#links.open{display:flex}#links a{font:800 32px/1 "Barlow Condensed",Arial,sans-serif;text-transform:uppercase;min-height:60px;border-bottom:1px solid #3a3437}}
+nav .btn{white-space:nowrap}#links a.sis{border:2px solid #FF6833;color:#FF6833;padding:0 14px;white-space:nowrap}#links a.sis:hover{background:#FF6833;color:#0b0b0b}@media(max-width:1260px){nav .btn{padding:6px 13px}nav .w{gap:10px}nav .w>a:first-child{margin-inline-end:auto}#mb{display:inline-flex;margin:0!important}
+#links{display:none;position:absolute;inset:68px 0 auto;background:#000;flex-direction:column;gap:0;padding:4px 20px 24px;border-bottom:4px solid var(--pink)}#links.open{display:flex}#links a{font:800 32px/1 "Barlow Condensed",Arial,sans-serif;text-transform:uppercase;min-height:60px;border-bottom:1px solid #3a3437}#links a.sis{margin-top:18px;padding:0 16px;border:2px solid #FF6833}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font:600 16px Barlow,Arial,sans-serif;min-height:44px;padding:8px 15px;background:#1d1a1b;color:#fff;border:2px solid #4b4246;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--ink)}
 input,select,textarea{font:16px Barlow,Arial,sans-serif;width:100%;min-height:48px;padding:10px 14px;background:#fff;color:#111;border:2px solid #fff;border-radius:0}
@@ -43,7 +43,7 @@ h1{font-size:clamp(44px,6vw,84px);line-height:.92}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero .im{grid-area:1/1;height:22svh;min-height:160px}.hero .w{grid-area:2/1;padding:26px 20px 44px}}
 </style>
 <nav aria-label="Main"><div class="w"><a href="#top"><img src="logo.png" alt="South Florida Logistics Club" width="116" height="46"></a>
-<div id="links"><a href="#top">The club</a><a href="#need">What do you need?</a><a href="#next">Next social</a><a href="#wall">Photos</a><a href="#join">Join</a><a href="#sponsors">Sponsor partners</a><a href="#contact">Contact us</a></div>
+<div id="links"><a href="#top">The club</a><a href="#need">What do you need?</a><a href="#next">Next social</a><a href="#wall">Photos</a><a href="#join">Join</a><a href="#sponsors">Sponsor partners</a><a href="#contact">Contact us</a><a class="sis" href="https://www.centralfloridalogisticsclub.com/">Central Florida club</a></div>
 <a class="btn" href="#next">RSVP</a><button class="btn o" id="mb" aria-expanded="false" aria-controls="links">Menu</button></div></nav>
 <header class="hero" id="top"><div class="im"><img src="hero.jpg" alt="Three people laughing mid-conversation at a club social"></div>
 <div class="w"><h1>Where South Florida logistics does business</h1>
