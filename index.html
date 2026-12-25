@@ -71,7 +71,7 @@ h1{font-size:clamp(44px,6vw,84px);line-height:.92}
 #next h2{font-size:clamp(34px,4.4vw,54px)}#next p{margin:12px 0 0;font-size:19px}#next .row{margin-top:24px}
 @media(max-width:760px){#next .w{grid-template-columns:1fr}}
 </style>
-<section id="next"><div class="w"><div class="big" id="date"><small>Tuesday, January</small>19</div>
+<section id="next"><div class="w"><div class="big" id="date"><small>Tuesday, January</small>19<small>2027</small></div>
 <div id="info"><h2>Logistics Networking Social</h2><p><b>January 19, 2027, 6 to 8 PM</b><br>D'Cata for VIP Wine Club<br>5705 NW 84th Ave, Doral, FL 33166</p><p>Free for members and not-yet-members. Bring your logistics crew. Parking is free on site, next door and across the street.</p><p><b>After that:</b> February 16, 2027, same place, same time</p>
 <div class="row"><a class="btn" href="https://www.linkedin.com/events/7541509106117959680/">RSVP via LinkedIn</a></div></div></div></section>
 
@@ -133,6 +133,6 @@ const send=(form,m,extra,ok)=>form.addEventListener('submit',async e=>{e.prevent
  catch(_){m.innerHTML='That didn\'t go through. Try again, or email <a href="mailto:network@soflologisticsclub.com">network@soflologisticsclub.com</a>.'}
  b.disabled=false});
 send($('nf'),$('nmsg'),()=>({need:pick}),'Got it. We\'ll check the club for your match and email you.');send($('fm'),$('msg'),()=>({}),'Got it. We\'ll get back to you by email.');
-if(new Date()>EVENT_ENDS){$('date').innerHTML='<small>Tuesday, February</small>16';$('info').innerHTML='<h2>Logistics Networking Social</h2><p><b>February 16, 2027, 6 to 8 PM</b><br>D\'Cata for VIP Wine Club<br>5705 NW 84th Ave, Doral, FL 33166</p><p>Free. We post every social on LinkedIn first.</p><div class="row"><a class="btn" href="https://www.linkedin.com/company/southfloridalogisticsclub">Follow us on LinkedIn</a></div>';$('when').innerHTML='<b>Next social</b> Tuesday, February 16, 2027, 6 to 8 PM, Doral';}
+if(new Date()>EVENT_ENDS){$('date').innerHTML='<small>Tuesday, February</small>16<small>2027</small>';$('info').innerHTML='<h2>Logistics Networking Social</h2><p><b>February 16, 2027, 6 to 8 PM</b><br>D\'Cata for VIP Wine Club<br>5705 NW 84th Ave, Doral, FL 33166</p><p>Free. We post every social on LinkedIn first.</p><div class="row"><a class="btn" href="https://www.linkedin.com/company/southfloridalogisticsclub">Follow us on LinkedIn</a></div>';$('when').innerHTML='<b>Next social</b> Tuesday, February 16, 2027, 6 to 8 PM, Doral';}
 }</script>
 </body></html>
